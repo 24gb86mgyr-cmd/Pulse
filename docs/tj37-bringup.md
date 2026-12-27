@@ -4,9 +4,10 @@
 
 ## Evidence and unknowns
 
-- Target shown on device information screen: TJ37; MOY-8O92-2.0.1 (verify O versus zero from a direct device read).
-- Companion app: Da Fit. MoYoung protocol is a strong candidate; protocol version and transport must be verified.
-- SoC/CPU architecture, memory map, display/touch controllers, bootloader and firmware image format are **unknown**. Do not infer ESP32, JieLi or Realtek from the case design or the MOY prefix.
+- Target TJ37; standard Device Information read confirmed firmware revision `JLQFNLST1.1`, manufacturer `MOYOUNG-V2`, software `MOY-8O92-2.0.1`.
+- Two macOS scans and a direct connection succeeded; service discovery was completed and standard device information read. USB charging cable produced no observed USB enumeration change.
+- Observed services: `180D`, `180F`, `180A`, `FEEA`, `FEE7`, `190E`, and `AE00`. On AE00, AE01 supports write-without-response and AE02 supports notify. This is a strong match for standard JieLi RCSP; FEEA and manufacturer string match MoYoung V2. This does not identify the exact silicon or establish OTA acceptance.
+- SoC/CPU architecture, memory map, display/touch controllers, bootloader and firmware image format remain **unknown**. Next seek device target-information metadata and direct board identification before selecting an SDK. Never short unidentified pads or apply unverified voltages.
 - The device is owner-authorized. Device-specific identifiers and any study-related data must remain private.
 
 ## A — Stock firmware discovery (no device writes)
